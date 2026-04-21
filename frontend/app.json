@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "رسائل جماعية",
+    "slug": "bulk-sms-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "bulksmsapp",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.maherdev.bulksms",
+      "infoPlist": {
+        "NSContactsUsageDescription": "الوصول لجهات الاتصال لإرسال الرسائل"
+      }
+    },
+    "android": {
+      "package": "com.maherdev.bulksms",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#F9FAFB"
+      },
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.READ_CONTACTS",
+        "android.permission.SEND_SMS",
+        "android.permission.WRITE_CONTACTS"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "الوصول لجهات الاتصال لإرسال الرسائل"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#F9FAFB"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "77716571-0ef0-41be-9c7c-6f344ffe64d1"
+      }
+    },
+    "owner": "8nfinity8"
+  }
+}

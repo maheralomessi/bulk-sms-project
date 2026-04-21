@@ -1,0 +1,46 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/build-android.yml'
+
+jobs:
+  build:
+    name: Build APK via EAS
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: frontend/yarn.lock
+
+      - name: Setup EAS CLI
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build Android APK (preview profile)
+        run: eas build --platform android --profile preview --non-interactive --wait
+
+      - name: Print build artifact URL
+        run: |
+          echo "✅ Build finished."
+          echo "Go to https://expo.dev/accounts/$(eas whoami)/projects/bulk-sms-app/builds"
+          echo "to download the APK."

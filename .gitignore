@@ -1,0 +1,40 @@
+# Build artifacts
+node_modules/
+.expo/
+dist/
+web-build/
+.metro-cache/
+
+# Env
+.env.local
+.env.*.local
+
+# Native
+android/
+ios/
+*.jks
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Tests
+test_reports/
